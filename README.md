@@ -1,56 +1,49 @@
-# Welcome to your Expo app 👋
+# chatPOC
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Proof-of-concept AI chat app built with Expo, exploring streaming chat UI with
+[assistant-ui](https://www.assistant-ui.com/docs/react-native) before integrating
+it into the main project. No real AI — a bundled mock API route streams canned
+responses so the full client flow can be tested without keys or a backend.
 
-## Get started
+## What it demonstrates
 
-1. Install dependencies
+- **Streaming chat** — word-by-word assistant replies over the AI SDK UI message
+  stream protocol (`@assistant-ui/react-native` + `@assistant-ui/react-ai-sdk`)
+- **Mock backend** — Expo Router API route at `src/app/api/chat+api.ts`; swap it
+  out by setting `EXPO_PUBLIC_CHAT_ENDPOINT_URL` in `.env`
+- **Generative UI / human-in-the-loop** — include the word `offer` (or `tilbud`)
+  in a message and the reply carries a `proposeOffer` tool call, rendered as a
+  proposal card with Accept/Decline; approval reveals a real PDF download
+  (`expo-print` + `expo-sharing`)
+- **Chat rail** — drawer with mock previous conversations (Zustand store),
+  navigation via Expo Router dynamic routes, per-thread seeded history
+- **Attachments** — photos (`expo-image-picker`) and files
+  (`expo-document-picker`) as base64 attachments, native anchored menu via
+  `@expo/ui` SwiftUI `Menu` on iOS
+- **Theming** — NativeWind with semantic design tokens pulled from
+  takiregnskap.no, automatic dark mode via `prefers-color-scheme`
+- **Polish** — `react-native-keyboard-controller` for native-thread keyboard
+  avoidance, Reanimated entering/exiting/layout animations
 
-   ```bash
-   npm install
-   ```
+## Stack
 
-2. Start the app
+Expo SDK 56 · React Native 0.85 · expo-router · NativeWind 4 · TanStack Query ·
+Zustand · Zod · assistant-ui · AI SDK v6 · Reanimated 4
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open in the iOS simulator (Expo Go works — no dev build needed). Send any
+message to see streaming; send one containing `offer` to see the approval flow.
 
-### Other setup steps
+## Notes
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `.npmrc` pins `cpu=arm64` so npm resolves native binaries (lightningcss) for
+  Apple Silicon even when an x64/Rosetta Node runs the install.
+- `web.output` is `"server"` because the mock API route requires it.
+- Offer approval state is client-only (Zustand, keyed by `toolCallId`); a real
+  implementation would report the decision back as a tool result.

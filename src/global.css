@@ -1,9 +1,48 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Semantic tokens from takiregnskap.no (--taki-* design system) */
+    /* Space-separated RGB so Tailwind opacity modifiers work */
+    --background: 246 241 238; /* taki-bg-grey */
+    --card: 249 247 246; /* taki-card-grey */
+    --foreground: 22 14 2; /* taki-black */
+    --muted: 240 230 224; /* taki-beige-bright */
+    --muted-foreground: 110 99 88; /* taki-text-muted-strong */
+    --border: 228 213 200; /* taki-beige-mid */
+    --primary: 255 198 117; /* taki-orange */
+    --primary-foreground: 22 14 2; /* taki-black */
+    --secondary: 245 227 204; /* taki-beige-pure */
+    --secondary-foreground: 98 88 72; /* taki-brown */
+    --accent: 191 221 227; /* taki-bright-blue */
+    --accent-foreground: 22 14 2;
+    --destructive: 184 64 64; /* taki-red */
+    --destructive-foreground: 255 252 252; /* taki-white */
+    --success: 63 139 92; /* taki-success-fg */
+    --success-muted: 234 246 236; /* taki-success-bg */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Derived warm dark variant — site is light-only */
+      --background: 22 14 2;
+      --card: 37 30 23;
+      --foreground: 252 250 248; /* taki-off-white */
+      --muted: 46 38 28;
+      --muted-foreground: 168 156 142;
+      --border: 58 50 40;
+      --primary: 255 198 117;
+      --primary-foreground: 22 14 2;
+      --secondary: 51 42 28;
+      --secondary-foreground: 228 213 200;
+      --accent: 170 200 206; /* taki-dirt-blue */
+      --accent-foreground: 22 14 2;
+      --destructive: 208 92 92;
+      --destructive-foreground: 255 252 252;
+      --success: 93 173 110; /* taki-success-green */
+      --success-muted: 30 46 33;
+    }
+  }
 }
